@@ -1,6 +1,9 @@
+
 package org.example.modele;
 
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 
 public class Vol {
 
@@ -11,6 +14,11 @@ public class Vol {
     private LocalDateTime dateHeureArrivee;
     private double prix;
     private EtatVol etat;
+
+    private Avion avion;
+    private Pilote pilote;
+    private Aeroport aeroportArrivee;
+    private List<PersonnelCabine> equipage = new ArrayList<>();
 
     public Vol(String numeroVol, String origine, String destination,
                LocalDateTime dateHeureDepart, LocalDateTime dateHeureArrivee,
@@ -81,6 +89,22 @@ public class Vol {
         return etat;
     }
 
+    public Avion getAvion() {
+        return avion;
+    }
+
+    public Pilote getPilote() {
+        return pilote;
+    }
+
+    public Aeroport getAeroportArrivee() {
+        return aeroportArrivee;
+    }
+
+    public List<PersonnelCabine> getEquipage() {
+        return new ArrayList<>(equipage);
+    }
+
     public void setOrigine(String origine) {
         if (origine == null || origine.trim().isEmpty()) {
             throw new IllegalArgumentException("L'origine est obligatoire.");
@@ -100,6 +124,11 @@ public class Vol {
 
         if (destination.equalsIgnoreCase(origine)) {
             throw new IllegalArgumentException("L'origine et la destination doivent être différentes.");
+        }
+
+        if (aeroportArrivee != null &&
+                !destination.equalsIgnoreCase(aeroportArrivee.getCode())) {
+            throw new IllegalArgumentException("La destination doit correspondre au code de l'aéroport d'arrivée.");
         }
 
         this.destination = destination;
@@ -135,5 +164,64 @@ public class Vol {
         }
 
         this.prix = prix;
+    }
+
+    public void setAvion(Avion avion) {
+        if (avion == null) {
+            throw new IllegalArgumentException("L'avion ne peut pas être null.");
+        }
+
+        this.avion = avion;
+    }
+
+    public void setPilote(Pilote pilote) {
+        if (pilote == null) {
+            throw new IllegalArgumentException("Le pilote ne peut pas être null.");
+        }
+
+        this.pilote = pilote;
+    }
+
+    public void setAeroportArrivee(Aeroport aeroportArrivee) {
+        if (aeroportArrivee == null) {
+            throw new IllegalArgumentException("L'aéroport d'arrivée ne peut pas être null.");
+        }
+
+        if (!destination.equalsIgnoreCase(aeroportArrivee.getCode())) {
+            throw new IllegalArgumentException("La destination doit correspondre au code de l'aéroport d'arrivée.");
+        }
+
+        this.aeroportArrivee = aeroportArrivee;
+    }
+
+    public void modifierDestinationEtAeroportArrivee(String destination, Aeroport aeroportArrivee) {
+        if (destination == null || destination.trim().isEmpty()) {
+            throw new IllegalArgumentException("La destination est obligatoire.");
+        }
+
+        if (aeroportArrivee == null) {
+            throw new IllegalArgumentException("L'aéroport d'arrivée ne peut pas être null.");
+        }
+
+        if (destination.equalsIgnoreCase(origine)) {
+            throw new IllegalArgumentException("L'origine et la destination doivent être différentes.");
+        }
+
+        if (!destination.equalsIgnoreCase(aeroportArrivee.getCode())) {
+            throw new IllegalArgumentException("La destination doit correspondre au code de l'aéroport d'arrivée.");
+        }
+
+        this.destination = destination;
+        this.aeroportArrivee = aeroportArrivee;
+    }
+
+    public void ajouterMembreEquipage(PersonnelCabine membre) {
+        if (membre == null) {
+            throw new IllegalArgumentException("Le membre d'équipage ne peut pas être null.");
+        }
+
+        if (!equipage.contains(membre)) {
+            equipage.add(membre);
+        }
     }
 }
