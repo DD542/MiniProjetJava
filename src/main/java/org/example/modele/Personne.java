@@ -40,4 +40,12 @@ public abstract class Personne {
     public void setContact(String contact){
         this.contact=contact;
     }
+
+    public void obtenirInfos(){
+        System.out.println("identifiant:"+identifiant);
+        System.out.println("nom:"+nom);
+        System.out.println("adresse:"+adresse);
+        System.out.println("contact:"+contact);
+
+    }
 }
