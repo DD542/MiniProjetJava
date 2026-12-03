@@ -12,4 +12,32 @@ public abstract class Personne {
         this.adresse=adresse;
         this.contact=contact;
     }
+
+    public String getIdentifiant() {
+        return identifiant;
+    }
+
+    public String getNom(){
+        return nom;
+    }
+
+    public String getAdresse() {
+        return adresse;
+    }
+
+    public String getContact() {
+        return contact;
+    }
+
+    public void setNom(String nom) {
+        this.nom = nom;
+    }
+
+    public void setAdresse(String adresse){
+        this.adresse=adresse;
+    }
+
+    public void setContact(String contact){
+        this.contact=contact;
+    }
 }
