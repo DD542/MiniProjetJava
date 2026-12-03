@@ -1,4 +1,11 @@
-# Journal des contributions IA
+# Journal d'utilisation de l'IA
 
-| Date | Issue / PR | Outil | Demande faite à l'IA | Conservé | Rejeté / corrigé (pourquoi) |
-|------|------------|-------|----------------------|----------|-----------------------------|
+| Date | Issue/PR | Outil | Demande | Conservé | Rejeté / corrigé |
+|---|---|---|---|---|---|
+| 2026-12-03 | Cadrage | Claude (chat) | Analyse du sujet, repérage des zones floues du diagramme de classes, diagramme de cas d'utilisation | Mes propres modifications (lien Employe-Vol, enums de statut, relation atterrir), diagrammes finaux | Relation départ/arrivée avec Aeroport jugée trop lourde, simplifiée |
+| 2026-12-03 | Mise en place Git | Claude (chat) | Explication du workflow (branches, commits, PR, labels, protection de main) et proposition du backlog d'issues #4 à #15 | Workflow, labels et backlog | Messages de commit et descriptions de PR corrigés après relecture (fautes, imprécisions) |
+| 2026-12-03 | PR #16 à #22 | Claude (chat) | Relecture de Personne, Employe, Passager, Pilote, PersonnelCabine, Aeroport, Avion | Corrections de syntaxe et de nommage, validations dans Avion, méthode ajouterHeuresDeVol à la place d'un setter | Demande du code complet de Pilote : refusée par l'IA, squelette fourni, classe écrite par moi |
+| 2026-12-03 | PR #23 (Vol) ⚠ | Claude (chat) | Explication des étapes pour écrire Vol, relecture, correction de la partie B | Structure d'ensemble, validations du constructeur, correction du blocage entre setDestination et setAeroportArrivee (modifierDestinationEtAeroportArrivee) | ⚠ À préciser : quelle part du code est de moi, quelle part vient de l'IA |
+| 2026-12-03 | PR #25 (Reservation) ⚠ | Claude (chat) | Avis sur la conception, relecture critique | Méthodes gardées par des exceptions (confirmerReservation, annulerReservation), suppression de changerStatut, contrôles dans ajouterVol et retirerVol | ⚠ À préciser : l'aide a-t-elle porté sur du code produit par l'IA ou seulement sur une relecture ? |
+| 2026-12-03 | Tests manuels | Claude (chat) | Cas de test et Main temporaire pour vérifier Vol et Reservation | Utilisés pour valider le comportement | Jamais commités, Main remis dans son état d'origine ; seront remplacés par des tests JUnit |
+| 2026-12-03 | docs/readme | Claude (chat) | Squelette du README | Structure des sections | Contenu rédigé par moi |
