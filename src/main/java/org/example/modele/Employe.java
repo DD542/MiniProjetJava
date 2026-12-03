@@ -11,4 +11,10 @@ public class Employe extends Personne{
         this.numeroEmploye = numeroEmploye;
         this.dateEmbauche=dateEmbauche;
     }
+    public String getNumeroEmploye() {
+        return numeroEmploye;
+    }
+    public LocalDate getDateEmbauche() {
+        return dateEmbauche;
+    }
 }
