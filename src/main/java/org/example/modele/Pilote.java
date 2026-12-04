@@ -9,7 +9,11 @@ public class Pilote extends Employe{
                   String licence, int heuresDeVol) {
 
         super(identifiant, nom, adresse, contact, numeroEmploye, dateEmbauche);
-
+        if (licence == null || licence.isBlank()) {
+            throw new IllegalArgumentException("La licence est obligatoire.");
+        }
+        if (heuresDeVol <0) {
+            throw new IllegalArgumentException("Les heures de vol ne peuvent pas être négatives.");        }
         this.licence = licence;
         this.heuresDeVol = heuresDeVol;
     }
@@ -27,5 +31,17 @@ public class Pilote extends Employe{
 
     heuresDeVol += heures;
     }
+    @Override
+    public void obtenirInfos(){
+        super.obtenirInfos();
+        System.out.println("licence:"+licence);
+        System.out.println("heuresDeVol:"+heuresDeVol);
+
+    }
+    @Override
+    public String obtenirRole(){
+        return "Pilote";
+    }
+
 
 }
