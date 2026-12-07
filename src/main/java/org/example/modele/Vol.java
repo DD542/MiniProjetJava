@@ -301,4 +301,13 @@ public class Vol {
 
         return passagers;
     }
+    public void annuler() {
+        if (etat == EtatVol.ANNULE) {
+            throw new IllegalStateException("Ce vol est déjà annulé.");
+        }
+        if (etat == EtatVol.TERMINE) {
+            throw new IllegalStateException("Un vol terminé ne peut pas être annulé.");
+        }
+        this.etat = EtatVol.ANNULE;
+    }
 }
