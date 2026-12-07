@@ -310,4 +310,21 @@ public class Vol {
         }
         this.etat = EtatVol.ANNULE;
     }
+    public void affecterAvion(Avion avion) {
+
+        if (avion == null) {
+            throw new IllegalArgumentException("L'avion ne peut pas être null.");
+        }
+
+        if (etat == EtatVol.ANNULE || etat == EtatVol.TERMINE) {
+            throw new IllegalStateException("Impossible d'affecter un avion à un vol annulé ou terminé.");
+        }
+
+        if (this.avion != null) {
+            throw new IllegalStateException("Ce vol a déjà un avion affecté.");
+        }
+
+        avion.ajouterAuPlanning(this);
+        setAvion(avion);
+    }
 }
