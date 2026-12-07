@@ -47,9 +47,17 @@ public class GestionVols {
         obtenirVol(numeroVol).annuler();
     }
 
+    public void supprimer(String numeroVol) {
+        vols.remove(obtenirVol(numeroVol));
+    }
+
+    public List<Vol> lister() {
+        return new ArrayList<>(vols);
+    }
+
     private Vol chercher(String numeroVol) {
         for (Vol vol : vols) {
-            if (vol.getNumeroVol().equals(numeroVol)) {
+            if (vol.getNumeroVol().equalsIgnoreCase(numeroVol.trim())) {
                 return vol;
             }
         }
