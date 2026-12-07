@@ -41,6 +41,10 @@ Services :
 
 ![Diagramme des services](docs/diagramme-services.svg)
 
+## Membres du groupe
+
+- Menga Wanda (GitHub : MWDISEP), seul membre. Le projet est réalisé en individuel.
+
 ## Répartition du travail
 
 Projet réalisé seul (Menga Wanda).
@@ -52,4 +56,21 @@ Chaque contribution de l'IA est dans un commit séparé avec `Assisted-by: Claud
 
 ## Utilisation de l'IA
 
-Voir [JOURNAL_IA.md](JOURNAL_IA.md) : demande, ce qui a été gardé, ce qui
+Voir [JOURNAL_IA.md](JOURNAL_IA.md) : demandes faites à l'IA, ce qui a été gardé, corrigé ou rejeté, et pourquoi.
+
+## Avancement (v1.0)
+
+Fonctionnalités réalisées :
+- gestion des avions : ajout, liste, changement de statut, vérification de disponibilité ;
+- gestion des vols : ajout, liste, infos, modification, annulation, affectation d'un avion et d'un équipage, planning d'une journée, liste des passagers ;
+- gestion des personnes : passagers, pilotes, personnel de cabine, rôle d'un employé ;
+- réservations : réserver, confirmer, annuler, consulter.
+
+Non terminé, par manque de temps :
+- tests unitaires JUnit et intégration continue ;
+- statistiques et rapports (issue #15).
+
+Limites connues :
+- les setters de dates et de prix de `Vol` ne vérifient pas l'état du vol (seule `modifierVol` le fait) ;
+- le menu ne propose pas toutes les suppressions ;
+- les données sont en mémoire uniquement.
