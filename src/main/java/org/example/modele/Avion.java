@@ -86,6 +86,7 @@ public class Avion {
 
         return true;
     }
+
     public void ajouterAuPlanning(Vol vol) {
 
         if (vol == null) {
