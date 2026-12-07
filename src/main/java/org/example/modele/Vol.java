@@ -224,4 +224,33 @@ public class Vol {
             equipage.add(membre);
         }
     }
+    public void affecterEquipage(Pilote pilote, List<PersonnelCabine> equipeCabine) {
+
+        if (pilote == null) {
+            throw new IllegalArgumentException("Le pilote est obligatoire.");
+        }
+
+        if (equipeCabine == null || equipeCabine.isEmpty()) {
+            throw new IllegalArgumentException("L'équipe de cabine est obligatoire.");
+        }
+
+        for (PersonnelCabine membre : equipeCabine) {
+            if (membre == null) {
+                throw new IllegalArgumentException("Un membre de l'équipe ne peut pas être null.");
+            }
+        }
+
+        if (etat == EtatVol.ANNULE || etat == EtatVol.TERMINE) {
+            throw new IllegalStateException("Impossible d'affecter un équipage à un vol annulé ou terminé.");
+        }
+
+        setPilote(pilote);
+
+        this.equipage.clear();
+
+        for (PersonnelCabine membre : equipeCabine) {
+            ajouterMembreEquipage(membre);
+        }
+    }
+
 }
