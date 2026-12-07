@@ -1,26 +1,55 @@
 # Application de gestion d'une compagnie aérienne
 
-… (2 phrases : ce que fait l'application, console, données en mémoire)
+Application console en Java (programmation orientée objet) pour gérer une compagnie aérienne : avions, vols, personnel, passagers et réservations. Les données sont conservées en mémoire : elles sont perdues à la fermeture du programme.
 
 ## Prérequis
-- JDK … (voyez la version dans votre pom.xml)
-- Maven …
+
+- JDK 17 ou plus récent (voir `pom.xml`)
+- Maven 3.8 ou plus récent (ou IntelliJ IDEA)
 
 ## Installation
-… (commande git clone avec l'URL de votre dépôt, puis cd dans le dossier)
+
+```
+git clone https://github.com/MWDISEP/ii1102-G7-Menga-Wanda-Dylan.git
+cd ii1102-G7-Menga-Wanda-Dylan
+```
 
 ## Compilation et lancement
+
+```
 mvn compile
 java -cp target/classes org.example.Main
+```
+
+Avec IntelliJ : ouvrir le projet, puis lancer la classe `org.example.Main`.
+
+Au lancement, le menu console propose 22 actions. L'option **22** charge des données de démonstration (2 avions, 2 vols, 3 employés, 1 passager) pour tester rapidement les autres options.
 
 ## Structure du projet
-… (une ligne sur le package org.example.modele et ce qu'il contient : classes, énumérations)
+
+- `org.example.modele` : classes du domaine (`Personne`, `Employe`, `Pilote`, `PersonnelCabine`, `Passager`, `Avion`, `Vol`, `Planning`, `Reservation`, `Aeroport`) et énumérations (`EtatVol`, `StatutAvion`, `StatutReservation`).
+- `org.example.service` : gestion des collections en mémoire (`GestionAvions`, `GestionVols`, `GestionPersonnes`, `GestionReservations`).
+- `org.example.Main` : menu console.
+
+## Diagrammes de classes
+
+Modèle du domaine :
+
+![Diagramme de classes](docs/diagramme-classes.svg)
+
+Services :
+
+![Diagramme des services](docs/diagramme-services.svg)
 
 ## Répartition du travail
-… (projet réalisé seul, quelles zones sont [Humain], lesquelles sont déléguées à l'IA)
+
+Projet réalisé seul (Menga Wanda).
+
+- **[Humain]** : écrit par moi, sans génération de code par l'IA : hiérarchie `Personne`/`Employe`/`Pilote`/`PersonnelCabine`/`Passager`, `Passager.reserverVol`, `affecterEquipage`, `Avion` (planning et disponibilité), `Planning`, `modifierVol`, `listerPassagers`.
+- **[IA autorisée]** : générée avec Claude (chat), relue et fusionnée par moi : `GestionReservations`, `GestionVols` (+ `Vol.annuler`), `Vol.affecterAvion`, `GestionAvions`, `GestionPersonnes`, menu console, diagrammes.
+
+Chaque contribution de l'IA est dans un commit séparé avec `Assisted-by: Claude`, dans une PR étiquetée `ia`, avec au moins un commentaire de relecture argumenté.
 
 ## Utilisation de l'IA
-… (renvoyer vers JOURNAL_IA.md)
 
-## Avancement
-… (v0.1 : modèle de domaine terminé ; à venir : méthodes métier, menu console, tests)
+Voir [JOURNAL_IA.md](JOURNAL_IA.md) : demande, ce qui a été gardé, ce qui
