@@ -252,5 +252,53 @@ public class Vol {
             ajouterMembreEquipage(membre);
         }
     }
+    public void modifierVol(LocalDateTime nouveauDepart, LocalDateTime nouvelleArrivee, double nouveauPrix) {
 
+        if (etat != EtatVol.PLANIFIE) {
+            throw new IllegalStateException("Seul un vol planifié peut être modifié.");
+        }
+
+        if (nouveauDepart == null || nouvelleArrivee == null) {
+            throw new IllegalArgumentException("Les dates du vol sont obligatoires.");
+        }
+
+        if (!nouvelleArrivee.isAfter(nouveauDepart)) {
+            throw new IllegalArgumentException("La date d'arrivée doit être après la date de départ.");
+        }
+
+        if (nouveauPrix < 0 || !Double.isFinite(nouveauPrix)) {
+            throw new IllegalArgumentException("Le prix doit être positif ou nul et fini.");
+        }
+
+        this.dateHeureDepart = nouveauDepart;
+        this.dateHeureArrivee = nouvelleArrivee;
+        this.prix = nouveauPrix;
+    }
+    public List<Passager> listerPassagers(List<Reservation> reservations) {
+
+        if (reservations == null) {
+            throw new IllegalArgumentException("La liste des réservations ne peut pas être null.");
+        }
+
+        List<Passager> passagers = new ArrayList<>();
+
+        for (Reservation r : reservations) {
+
+            if (r == null) {
+                throw new IllegalArgumentException("Une réservation de la liste est null.");
+            }
+
+            if (r.getVols().contains(this)
+                    && r.getStatut() != StatutReservation.ANNULEE) {
+
+                Passager p = r.getPassager();
+
+                if (!passagers.contains(p)) {
+                    passagers.add(p);
+                }
+            }
+        }
+
+        return passagers;
+    }
 }
