@@ -3,6 +3,7 @@ package org.example;
 import org.example.modele.*;
 import org.example.service.*;
 
+import org.example.service.GestionStatistiques;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
@@ -51,6 +52,7 @@ public class Main {
                     case "20" -> annulerReservation();
                     case "21" -> infosReservation();
                     case "22" -> chargerDemonstration();
+                    case 23 -> new GestionStatistiques(vols, reservations, avions).afficher();
                     case "0" -> continuer = false;
                     default -> System.out.println("Choix invalide.");
                 }
@@ -91,6 +93,7 @@ public class Main {
         System.out.println("21. Informations d'une réservation");
         System.out.println("-- Divers --");
         System.out.println("22. Charger des données de démonstration");
+        System.out.println("23. Statistiques");
         System.out.println(" 0. Quitter");
     }
 
