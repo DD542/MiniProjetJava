@@ -3,10 +3,13 @@ package org.example.service;
 import org.example.modele.Reservation;
 import org.example.modele.Vol;
 
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
 
 public class GestionReservations {
+
+    private static final DateTimeFormatter FORMAT = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
 
     private final List<Reservation> reservations = new ArrayList<>();
 
@@ -18,6 +21,10 @@ public class GestionReservations {
             throw new IllegalArgumentException("Une réservation avec ce numéro existe déjà.");
         }
         reservations.add(reservation);
+    }
+
+    public boolean existe(String numeroReservation) {
+        return numeroReservation != null && chercher(numeroReservation) != null;
     }
 
     public Reservation obtenirReservation(String numeroReservation) {
@@ -41,7 +48,7 @@ public class GestionReservations {
             numerosVols.append(vol.getNumeroVol());
         }
         return "Réservation " + reservation.getNumeroReservation()
-                + " | date : " + reservation.getDateReservation()
+                + " | date : " + reservation.getDateReservation().format(FORMAT)
                 + " | statut : " + reservation.getStatut()
                 + " | passager : " + reservation.getPassager().getNom()
                 + " | vols : " + numerosVols;
@@ -51,9 +58,17 @@ public class GestionReservations {
         obtenirReservation(numeroReservation).annulerReservation();
     }
 
+    public void supprimer(String numeroReservation) {
+        reservations.remove(obtenirReservation(numeroReservation));
+    }
+
+    public List<Reservation> lister() {
+        return new ArrayList<>(reservations);
+    }
+
     private Reservation chercher(String numeroReservation) {
         for (Reservation reservation : reservations) {
-            if (reservation.getNumeroReservation().equals(numeroReservation)) {
+            if (reservation.getNumeroReservation().equalsIgnoreCase(numeroReservation.trim())) {
                 return reservation;
             }
         }
